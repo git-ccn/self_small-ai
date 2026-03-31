@@ -1,0 +1,12 @@
+{
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.autobuild.enabled": true,
+  "java.saveActions.organizeImports": true,
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000,
+  "java.debug.settings.hotCodeReplace": "auto",
+  "java.debug.settings.enableRunDebugCodeLens": true,
+  "spring-boot.ls.java.home": null,
+  "spring-boot.ls.java.vmargs": "-XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx2G -Xms1G"
+}

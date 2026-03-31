@@ -1,0 +1,95 @@
+# Spring Boot 配置文件
+server:
+  port: 8081
+
+spring:
+  # 应用名称
+  application:
+    name: demo-application
+  
+  profiles:
+    active: prod  # 激活prod环境，即加载application-prod.yml
+  
+  # 数据源配置 (MySQL)
+  datasource:
+    url: jdbc:mysql://localhost:3306/demo_db?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: cn200028
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 连接池配置
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+  
+  # Redis配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 
+      database: 0
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+  # DevTools 热更新配置
+  devtools:
+    restart:
+      enabled: true
+      # 排除不需要重启的文件
+      exclude: static/**,public/**,resources/**,META-INF/maven/**,META-INF/resources/**
+      # 监控额外的目录
+      additional-paths: src/main/java
+      # 静默重启（不显示重启日志）
+      quiet-period: 400ms
+      # 轮询间隔（必须大于quiet-period）
+      poll-interval: 1000ms
+    livereload:
+      enabled: true
+      port: 35729
+    # 禁用缓存
+    thymeleaf:
+      cache: false
+    freemarker:
+      cache: false
+
+  # MVC异步请求配置
+  mvc:
+    async:
+      request-timeout: 300000  # 5分钟超时
+
+# 日志配置
+logging:
+  level:
+    com.example.demo: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  charset:
+    console: UTF-8
+    file: UTF-8
+
+# 自定义配置
+demo:
+  config:
+    version: "1.0.0"
+    description: "Java Spring Boot项目，集成MySQL和Redis"

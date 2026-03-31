@@ -1,0 +1,14 @@
+# 依赖（npm）
+node_modules/
+
+# Maven 构建输出
+target/
+
+# IDE
+.idea/
+*.iml
+
+# 系统与日志
+.DS_Store
+Thumbs.db
+*.log

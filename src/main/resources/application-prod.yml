@@ -1,0 +1,73 @@
+# 生产环境配置文件
+# 使用方式: java -jar app.jar --spring.profiles.active=prod
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: demo-application
+  
+  # 数据源配置 (MySQL) - 请修改为实际的生产环境配置
+  datasource:
+    url: jdbc:mysql://150.158.3.53:3306/demo_db?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: admin
+    password: lipei123@  # 请修改为实际密码
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 连接池配置
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update  # 生产环境建议使用 validate 或 none，配合数据库迁移工具
+    show-sql: false  # 生产环境关闭SQL日志
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: false
+  
+  # Redis配置 - 请修改为实际的生产环境配置
+  data:
+    redis:
+      host: 150.158.3.53
+      port: 6379
+      database: 0
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.example.demo: INFO
+    org.springframework.web: WARN
+    org.hibernate.SQL: WARN
+    org.hibernate.type.descriptor.sql.BasicBinder: WARN
+  file:
+    name: /var/log/demo-application/application.log
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
+      total-size-cap: 1GB
+
+# 自定义配置
+demo:
+  config:
+    version: "1.0.0"
+    description: "Java Spring Boot项目，集成MySQL和Redis"
+

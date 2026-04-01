@@ -1,5 +1,6 @@
 # 依赖（npm）
-node_modules/
+frontend/node_modules/
+frontend/dist/
 
 # Maven 构建输出
 target/
